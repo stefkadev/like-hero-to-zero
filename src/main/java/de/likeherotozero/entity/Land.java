@@ -1,5 +1,7 @@
 package de.likeherotozero.entity;
 
+import java.io.Serializable; 
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -7,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "LAND")
-public class Land {
+public class Land implements Serializable  {
 
     @Id
     @Column(name = "laendercode")

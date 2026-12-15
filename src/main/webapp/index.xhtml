@@ -1,12 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
 <h:head>
     <title>Like Hero To Zero</title>
 </h:head>
 <h:body>
     <h1>Like Hero To Zero</h1>
-    <p>#{testBean.nachricht}</p>
+
+    <h:form id="form">
+        <p>
+            <h:outputLabel for="land" value="Land Ihrer Staatsbürgerschaft wählen: " />
+            <p:selectOneMenu id="land" value="#{emissionController.ausgewaehlterCode}"
+                             filter="true" filterMatchMode="contains">
+                <f:selectItem itemLabel="Bitte Land wählen" itemValue="" noSelectionOption="true" />
+                <f:selectItems value="#{emissionController.laender}" var="l"
+                               itemLabel="#{l.name}" itemValue="#{l.laendercode}" />
+                <p:ajax listener="#{emissionController.landGewaehlt}" update="ergebnis" />
+            </p:selectOneMenu>
+        </p>
+
+        <h:panelGroup id="ergebnis" layout="block">
+            <h:panelGroup layout="block" rendered="#{emissionController.aktuelleEmission != null}">
+                <h2>#{emissionController.aktuelleEmission.land.name}</h2>
+                <p>
+                    <strong>
+                        <h:outputText value="#{emissionController.aktuelleEmission.wertMt}">
+                            <f:convertNumber locale="de" maxFractionDigits="1" />
+                        </h:outputText>
+                        Mt CO2e
+                    </strong>
+                </p>
+                <p>Stand: #{emissionController.aktuelleEmission.jahr}</p>
+                <p><small>Schätzwert · Quelle: World Bank (EDGAR), CC BY 4.0</small></p>
+            </h:panelGroup>
+
+            <h:panelGroup layout="block" rendered="#{emissionController.keineDaten}">
+                <p>Für dieses Land liegen keine Daten vor.</p>
+            </h:panelGroup>
+        </h:panelGroup>
+    </h:form>
 </h:body>
 </html>

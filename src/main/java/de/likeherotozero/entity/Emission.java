@@ -3,6 +3,8 @@ package de.likeherotozero.entity;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import java.io.Serializable;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,7 +16,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "EMISSION")
-public class Emission {
+public class Emission implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,5 +1,7 @@
 package de.likeherotozero.entity;
 
+import java.io.Serializable;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,7 +11,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "WISSENSCHAFTLER")
-public class Wissenschaftler {
+public class Wissenschaftler implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
