@@ -6,76 +6,89 @@
       xmlns:p="primefaces">
 <h:head>
     <title>Datenpflege – Like Hero To Zero</title>
+    <h:outputStylesheet name="css/style.css" />
 </h:head>
 <h:body>
-    <h:form id="kopf">
-        <p>Angemeldet als #{currentUser.name}
-            <h:commandButton value="Abmelden" action="#{loginController.logout}" />
-            · <h:link outcome="/index" value="Zur Startseite" />
-        </p>
-    </h:form>
+    <header class="kopfleiste">
+        <div>
+            <div class="titel">Like Hero To Zero</div>
+            <div class="untertitel">Angemeldet als #{currentUser.name}</div>
+        </div>
+        <h:form id="kopf">
+            <h:link outcome="/index" value="Zur Startseite" />
+            &#160;&#160;
+            <h:commandButton value="Abmelden" action="#{loginController.logout}" styleClass="knopf-hell" />
+        </h:form>
+    </header>
 
-    <h1>Datenpflege</h1>
+    <main>
+        <h1>Datenpflege</h1>
 
-    <h:form id="pflege">
-        <h:messages errorStyle="color: red;" infoStyle="color: green;" />
+        <h:form id="pflege">
+            <h:messages styleClass="meldungen" errorClass="fehler" infoClass="erfolg" />
 
-        <p>
-            <h:outputLabel for="land" value="Land: " />
-            <p:selectOneMenu id="land" value="#{backendController.ausgewaehlterCode}"
-                             filter="true" filterMatchMode="contains">
-                <f:selectItem itemLabel="Bitte Land wählen" itemValue="" noSelectionOption="true" />
-                <f:selectItems value="#{backendController.laender}" var="l"
-                               itemLabel="#{l.name}" itemValue="#{l.laendercode}" />
-                <p:ajax listener="#{backendController.landGewaehlt}" update="@form" />
-            </p:selectOneMenu>
-        </p>
+            <div class="zeile">
+                <h:outputLabel for="land" value="Land:" />
+                <p:selectOneMenu id="land" value="#{backendController.ausgewaehlterCode}"
+                                 filter="true" filterMatchMode="contains">
+                    <f:selectItem itemLabel="Bitte Land wählen" itemValue="" noSelectionOption="true" />
+                    <f:selectItems value="#{backendController.laender}" var="l"
+                                   itemLabel="#{l.name}" itemValue="#{l.laendercode}" />
+                    <p:ajax listener="#{backendController.landGewaehlt}" update="@form" />
+                </p:selectOneMenu>
+            </div>
 
-        <h:panelGroup layout="block" rendered="#{not empty backendController.ausgewaehlterCode}">
-            <h2>Wert ergänzen oder korrigieren</h2>
-            <p>Ist für das Jahr bereits ein Wert vorhanden, wird er überschrieben.</p>
-            <p>
-                <h:outputLabel for="jahr" value="Jahr: " />
-                <h:inputText id="jahr" value="#{backendController.jahr}" size="6"
-                             required="true" requiredMessage="Bitte ein Jahr eingeben."
-                             converterMessage="Das Jahr muss eine ganze Zahl sein."
-                             validatorMessage="Das Jahr muss zwischen 1970 und #{backendController.aktuellesJahr} liegen.">
-                    <f:validateLongRange minimum="1970" maximum="#{backendController.aktuellesJahr}" />
-                </h:inputText>
-            </p>
-            <p>
-                <h:outputLabel for="wert" value="Wert in Mt CO2e: " />
-                <h:inputText id="wert" value="#{backendController.wert}" size="12"
-                             required="true" requiredMessage="Bitte einen Wert eingeben."
-                             converterMessage="Bitte eine Zahl mit Dezimalpunkt eingeben, z. B. 579.9356."
-                             validatorMessage="Der Wert darf nicht negativ sein.">
-                    <f:validateDoubleRange minimum="0" />
-                </h:inputText>
-            </p>
-            <h:commandButton value="Speichern" action="#{backendController.speichern}" />
+            <h:panelGroup layout="block" rendered="#{not empty backendController.ausgewaehlterCode}">
+                <h2>Wert ergänzen oder korrigieren</h2>
+                <p class="hinweis">Ist für das Jahr bereits ein Wert vorhanden, wird er überschrieben.</p>
+                <div class="zeile">
+                    <h:outputLabel for="jahr" value="Jahr:" />
+                    <h:inputText id="jahr" value="#{backendController.jahr}" size="6"
+                                 required="true" requiredMessage="Bitte ein Jahr eingeben."
+                                 converterMessage="Das Jahr muss eine ganze Zahl sein."
+                                 validatorMessage="Das Jahr muss zwischen 1970 und #{backendController.aktuellesJahr} liegen.">
+                        <f:validateLongRange minimum="1970" maximum="#{backendController.aktuellesJahr}" />
+                    </h:inputText>
+                </div>
+                <div class="zeile">
+                    <h:outputLabel for="wert" value="Wert in Mt CO2e:" />
+                    <h:inputText id="wert" value="#{backendController.wert}" size="12"
+                                 required="true" requiredMessage="Bitte einen Wert eingeben."
+                                 converterMessage="Bitte eine Zahl mit Dezimalpunkt eingeben, z. B. 579.9356."
+                                 validatorMessage="Der Wert darf nicht negativ sein.">
+                        <f:validateDoubleRange minimum="0" />
+                    </h:inputText>
+                </div>
+                <h:commandButton value="Speichern" action="#{backendController.speichern}" styleClass="knopf" />
 
-            <h2>Vorhandene Werte</h2>
-            <h:dataTable value="#{backendController.emissionen}" var="e" border="1" cellpadding="4">
-                <h:column>
-                    <f:facet name="header">Jahr</f:facet>
-                    #{e.jahr}
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Wert (Mt CO2e)</f:facet>
-                    #{e.wertMt}
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Geändert von</f:facet>
-                    #{e.geaendertVon == null ? 'Originaldaten' : e.geaendertVon.name}
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Geändert am</f:facet>
-                    <h:outputText value="#{e.geaendertAm}" rendered="#{e.geaendertAm != null}">
-                        <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm" />
-                    </h:outputText>
-                </h:column>
-            </h:dataTable>
-        </h:panelGroup>
-    </h:form>
+                <h2>Vorhandene Werte</h2>
+                <h:dataTable value="#{backendController.emissionen}" var="e" styleClass="tabelle">
+                    <h:column>
+                        <f:facet name="header">Jahr</f:facet>
+                        #{e.jahr}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Wert (Mt CO2e)</f:facet>
+                        #{e.wertMt}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Geändert von</f:facet>
+                        #{e.geaendertVon == null ? 'Originaldaten' : e.geaendertVon.name}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Geändert am</f:facet>
+                        <h:outputText value="#{e.geaendertAm}" rendered="#{e.geaendertAm != null}">
+                            <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm" />
+                        </h:outputText>
+                    </h:column>
+                </h:dataTable>
+            </h:panelGroup>
+        </h:form>
+    </main>
+
+    <footer>
+        Datenquelle: World Bank, EN.GHG.CO2.MT.CE.AR5 (CC BY 4.0) · Prototyp im Rahmen der Fallstudie IPWA02-01<br />
+        Alle genannten Namen sind frei erfunden. Ähnlichkeiten mit real existierenden Videospielen sind möglicherweise nicht ganz zufällig.
+    </footer>
 </h:body>
 </html>

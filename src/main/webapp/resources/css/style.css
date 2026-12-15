@@ -1,0 +1,152 @@
+/* Like Hero To Zero – schlichtes Layout */
+
+:root {
+    --hintergrund: #f3f2ee;
+    --text: #1c2228;
+    --gedaempft: #5f6b75;
+    --akzent: #1c9bbd;
+    --leiste: #1c2228;
+    --karte: #ffffff;
+    --linie: #d6d9dc;
+    --fehler: #b3261e;
+    --erfolg: #2e7d32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--hintergrund);
+    color: var(--text);
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Kopfleiste */
+.kopfleiste {
+    background: var(--leiste);
+    color: #ffffff;
+    padding: 18px 48px;
+    border-bottom: 3px solid var(--akzent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.kopfleiste .titel {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+.kopfleiste .untertitel {
+    font-size: 0.8rem;
+    color: #b9c4cc;
+    letter-spacing: 0.05em;
+}
+.kopfleiste a { color: #ffffff; }
+.kopfleiste form { margin: 0; }
+
+/* Inhalt */
+main {
+    max-width: 860px;
+    padding: 40px 48px;
+}
+h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-top: 0;
+}
+h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gedaempft);
+    margin-top: 36px;
+}
+a { color: var(--akzent); }
+
+/* Ergebniskarte */
+.karte {
+    background: var(--karte);
+    border: 1px solid var(--linie);
+    border-left: 4px solid var(--akzent);
+    padding: 20px 28px;
+    margin-top: 28px;
+}
+.karte h2 { margin-top: 0; }
+.wert {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin: 4px 0;
+}
+.hinweis {
+    font-size: 0.85rem;
+    color: var(--gedaempft);
+}
+
+/* Formulare */
+.zeile { margin: 14px 0; }
+.zeile label {
+    display: inline-block;
+    min-width: 170px;
+}
+input[type="text"],
+input[type="password"] {
+    padding: 7px 10px;
+    border: 1px solid var(--linie);
+    border-radius: 3px;
+    font-size: 1rem;
+}
+.knopf {
+    background: var(--akzent);
+    color: #ffffff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.knopf-hell {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 5px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Meldungen */
+.meldungen { list-style: none; padding: 0; }
+.fehler { color: var(--fehler); }
+.erfolg { color: var(--erfolg); }
+
+/* Tabelle */
+.tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--karte);
+}
+.tabelle th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gedaempft);
+    border-bottom: 2px solid var(--linie);
+    padding: 8px 12px;
+}
+.tabelle td {
+    border-bottom: 1px solid var(--linie);
+    padding: 8px 12px;
+}
+
+/* Fußzeile */
+footer {
+    max-width: 860px;
+    margin: 48px 48px 0;
+    padding: 16px 0 40px;
+    border-top: 1px solid var(--linie);
+    font-size: 0.75rem;
+    color: var(--gedaempft);
+}

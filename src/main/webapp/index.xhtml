@@ -1,48 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:p="primefaces">
+      xmlns:h="jakarta.faces.html">
 <h:head>
-    <title>Like Hero To Zero</title>
+    <title>Login – Like Hero To Zero</title>
+    <h:outputStylesheet name="css/style.css" />
 </h:head>
 <h:body>
-    <h1>Like Hero To Zero</h1>
-    
-        <p><h:link outcome="/login" value="Login für Wissenschaftler*innen" /></p>
+    <header class="kopfleiste">
+        <div>
+            <div class="titel">Like Hero To Zero</div>
+            <div class="untertitel">Verbindet Menschen mit Klimadaten.</div>
+        </div>
+        <h:link outcome="/index" value="Zur Startseite" />
+    </header>
 
-    <h:form id="form">
-        <p>
-            <h:outputLabel for="land" value="Land Ihrer Staatsbürgerschaft wählen: " />
-            <p:selectOneMenu id="land" value="#{emissionController.ausgewaehlterCode}"
-                             filter="true" filterMatchMode="contains">
-                <f:selectItem itemLabel="Bitte Land wählen" itemValue="" noSelectionOption="true" />
-                <f:selectItems value="#{emissionController.laender}" var="l"
-                               itemLabel="#{l.name}" itemValue="#{l.laendercode}" />
-                <p:ajax listener="#{emissionController.landGewaehlt}" update="ergebnis" />
-            </p:selectOneMenu>
-        </p>
+    <main>
+        <h1>Login für Wissenschaftler*innen</h1>
 
-        <h:panelGroup id="ergebnis" layout="block">
-            <h:panelGroup layout="block" rendered="#{emissionController.aktuelleEmission != null}">
-                <h2>#{emissionController.aktuelleEmission.land.name}</h2>
-                <p>
-                    <strong>
-                        <h:outputText value="#{emissionController.aktuelleEmission.wertMt}">
-                            <f:convertNumber locale="de" maxFractionDigits="1" />
-                        </h:outputText>
-                        Mt CO2e
-                    </strong>
-                </p>
-                <p>Stand: #{emissionController.aktuelleEmission.jahr}</p>
-                <p><small>Schätzwert · Quelle: World Bank (EDGAR), CC BY 4.0</small></p>
-            </h:panelGroup>
+        <h:form id="login">
+            <h:messages styleClass="meldungen" errorClass="fehler" />
+            <div class="zeile">
+                <h:outputLabel for="benutzername" value="Benutzername:" />
+                <h:inputText id="benutzername" value="#{loginController.benutzername}"
+                             required="true" requiredMessage="Bitte Benutzernamen eingeben." />
+            </div>
+            <div class="zeile">
+                <h:outputLabel for="passwort" value="Passwort:" />
+                <h:inputSecret id="passwort" value="#{loginController.passwort}"
+                               required="true" requiredMessage="Bitte Passwort eingeben." />
+            </div>
+            <h:commandButton value="Anmelden" action="#{loginController.login}" styleClass="knopf" />
+        </h:form>
+    </main>
 
-            <h:panelGroup layout="block" rendered="#{emissionController.keineDaten}">
-                <p>Für dieses Land liegen keine Daten vor.</p>
-            </h:panelGroup>
-        </h:panelGroup>
-    </h:form>
+    <footer>
+        Datenquelle: World Bank, EN.GHG.CO2.MT.CE.AR5 (CC BY 4.0) · Prototyp im Rahmen der Fallstudie IPWA02-01<br />
+        Alle genannten Namen sind frei erfunden. Ähnlichkeiten mit real existierenden Videospielen sind möglicherweise nicht ganz zufällig.
+    </footer>
 </h:body>
 </html>
