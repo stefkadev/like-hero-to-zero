@@ -1,17 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
 <h:head>
     <title>Datenpflege – Like Hero To Zero</title>
 </h:head>
 <h:body>
-    <h:form>
+    <h:form id="kopf">
         <p>Angemeldet als #{currentUser.name}
             <h:commandButton value="Abmelden" action="#{loginController.logout}" />
+            · <h:link outcome="/index" value="Zur Startseite" />
         </p>
     </h:form>
+
     <h1>Datenpflege</h1>
-    <p>Folgt im nächsten Schritt.</p>
+
+    <h:form id="pflege">
+        <h:messages errorStyle="color: red;" infoStyle="color: green;" />
+
+        <p>
+            <h:outputLabel for="land" value="Land: " />
+            <p:selectOneMenu id="land" value="#{backendController.ausgewaehlterCode}"
+                             filter="true" filterMatchMode="contains">
+                <f:selectItem itemLabel="Bitte Land wählen" itemValue="" noSelectionOption="true" />
+                <f:selectItems value="#{backendController.laender}" var="l"
+                               itemLabel="#{l.name}" itemValue="#{l.laendercode}" />
+                <p:ajax listener="#{backendController.landGewaehlt}" update="@form" />
+            </p:selectOneMenu>
+        </p>
+
+        <h:panelGroup layout="block" rendered="#{not empty backendController.ausgewaehlterCode}">
+            <h2>Wert ergänzen oder korrigieren</h2>
+            <p>Ist für das Jahr bereits ein Wert vorhanden, wird er überschrieben.</p>
+            <p>
+                <h:outputLabel for="jahr" value="Jahr: " />
+                <h:inputText id="jahr" value="#{backendController.jahr}" size="6"
+                             required="true" requiredMessage="Bitte ein Jahr eingeben."
+                             converterMessage="Das Jahr muss eine ganze Zahl sein."
+                             validatorMessage="Das Jahr muss zwischen 1970 und #{backendController.aktuellesJahr} liegen.">
+                    <f:validateLongRange minimum="1970" maximum="#{backendController.aktuellesJahr}" />
+                </h:inputText>
+            </p>
+            <p>
+                <h:outputLabel for="wert" value="Wert in Mt CO2e: " />
+                <h:inputText id="wert" value="#{backendController.wert}" size="12"
+                             required="true" requiredMessage="Bitte einen Wert eingeben."
+                             converterMessage="Bitte eine Zahl mit Dezimalpunkt eingeben, z. B. 579.9356."
+                             validatorMessage="Der Wert darf nicht negativ sein.">
+                    <f:validateDoubleRange minimum="0" />
+                </h:inputText>
+            </p>
+            <h:commandButton value="Speichern" action="#{backendController.speichern}" />
+
+            <h2>Vorhandene Werte</h2>
+            <h:dataTable value="#{backendController.emissionen}" var="e" border="1" cellpadding="4">
+                <h:column>
+                    <f:facet name="header">Jahr</f:facet>
+                    #{e.jahr}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Wert (Mt CO2e)</f:facet>
+                    #{e.wertMt}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Geändert von</f:facet>
+                    #{e.geaendertVon == null ? 'Originaldaten' : e.geaendertVon.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Geändert am</f:facet>
+                    <h:outputText value="#{e.geaendertAm}" rendered="#{e.geaendertAm != null}">
+                        <f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm" />
+                    </h:outputText>
+                </h:column>
+            </h:dataTable>
+        </h:panelGroup>
+    </h:form>
 </h:body>
 </html>
