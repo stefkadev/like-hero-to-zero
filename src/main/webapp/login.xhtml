@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Login – Like Hero To Zero</title>
+</h:head>
+<h:body>
+    <h1>Login für Wissenschaftler*innen</h1>
+
+    <h:form id="login">
+        <h:messages style="color: red;" />
+        <p>
+            <h:outputLabel for="benutzername" value="Benutzername: " />
+            <h:inputText id="benutzername" value="#{loginController.benutzername}"
+                         required="true" requiredMessage="Bitte Benutzernamen eingeben." />
+        </p>
+        <p>
+            <h:outputLabel for="passwort" value="Passwort: " />
+            <h:inputSecret id="passwort" value="#{loginController.passwort}"
+                           required="true" requiredMessage="Bitte Passwort eingeben." />
+        </p>
+        <h:commandButton value="Anmelden" action="#{loginController.login}" />
+    </h:form>
+
+    <p><h:link outcome="/index" value="Zurück zur Startseite" /></p>
+</h:body>
+</html>
