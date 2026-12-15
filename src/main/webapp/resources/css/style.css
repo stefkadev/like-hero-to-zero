@@ -160,3 +160,90 @@ footer {
 .route {
     flex-shrink: 0;
 }
+
+/* ---------- Feinschliff ---------- */
+
+/* Labels über den Feldern statt daneben */
+.zeile {
+    margin: 18px 0;
+}
+.zeile label {
+    display: block;
+    min-width: 0;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gedaempft);
+}
+
+/* Einheitliche Breite für Eingabefelder und Auswahlliste */
+input[type="text"],
+input[type="password"] {
+    min-width: 260px;
+}
+.ui-selectonemenu {
+    min-width: 340px;
+}
+
+/* Etwas mehr Luft unter der Hauptüberschrift */
+h1 {
+    margin-bottom: 28px;
+}
+
+/* Knöpfe mit Hover-Effekt */
+.knopf:hover {
+    background: #157f9b;
+}
+.knopf-hell:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Links in der Kopfleiste ohne Unterstreichung, außer beim Drüberfahren */
+.kopfleiste a {
+    text-decoration: none;
+}
+.kopfleiste a:hover {
+    text-decoration: underline;
+}
+
+/* Ergebniskarte mit leichtem Schatten */
+.karte {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Meldungen als dezente Box */
+.meldungen li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 3px;
+}
+.meldungen .fehler {
+    background: #fbeaea;
+}
+.meldungen .erfolg {
+    background: #e8f4ea;
+}
+
+/* Tabelle: Zeilen beim Drüberfahren hervorheben */
+.tabelle tbody tr:hover {
+    background: #f7f9fa;
+}
+
+/* Kleine Bildschirme: weniger Rand */
+@media (max-width: 640px) {
+    .kopfleiste,
+    main {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    footer {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    .ui-selectonemenu,
+    input[type="text"],
+    input[type="password"] {
+        min-width: 0;
+        width: 100%;
+    }
+}
