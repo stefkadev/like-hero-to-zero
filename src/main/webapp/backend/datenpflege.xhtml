@@ -79,7 +79,9 @@
                     </h:column>
                     <h:column>
                         <f:facet name="header">Wert (Mt CO2e)</f:facet>
-                        #{e.wertMt}
+                                                <h:outputText value="#{e.wertMt}">
+                            <f:convertNumber locale="de" maxFractionDigits="4" />
+                        </h:outputText>
                     </h:column>
                     <h:column>
                         <f:facet name="header">Geändert von</f:facet>
