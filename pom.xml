@@ -68,5 +68,14 @@
       <version>14.0.18</version>
       <classifier>jakarta</classifier>
     </dependency>
+    
+        <!-- JUnit 5 für Unit-Tests (nur zum Testen, nicht in der WAR-Datei) -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.11.4</version>
+      <scope>test</scope>
+    </dependency>
+    
   </dependencies>
 </project>
