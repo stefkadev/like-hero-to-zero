@@ -19,7 +19,7 @@ public class WissenschaftlerDAO {
         if (findByBenutzername("sam") == null) {
             Wissenschaftler sam = new Wissenschaftler();
             sam.setBenutzername("sam");
-            sam.setName("Dr. Sam Porter Bridges");
+            sam.setName("Sam Porter Bridges");
             sam.setPasswortHash(PasswortHasher.hash("Porter2026"));
             speichern(sam);
         }

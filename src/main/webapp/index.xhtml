@@ -1,36 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
 <h:head>
-    <title>Login – Like Hero To Zero</title>
+    <title>Like Hero To Zero</title>
     <h:outputStylesheet name="css/style.css" />
 </h:head>
 <h:body>
     <header class="kopfleiste">
-        <div>
-            <div class="titel">Like Hero To Zero</div>
-            <div class="untertitel">Verbindet Menschen mit Klimadaten.</div>
+        <div class="marke">
+            <svg class="route" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24"
+                 width="64" height="24" aria-hidden="true">
+                <path d="M6 18 L32 6 L58 14" fill="none" stroke="#1c9bbd"
+                      stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="6" cy="18" r="3.5" fill="#1c9bbd" />
+                <circle cx="32" cy="6" r="3.5" fill="#ffffff" />
+                <circle cx="58" cy="14" r="3.5" fill="#1c9bbd" />
+            </svg>
+            <div>
+                <div class="titel">Like Hero To Zero</div>
+                <div class="untertitel">Verbindet Menschen mit Klimadaten.</div>
+            </div>
         </div>
-        <h:link outcome="/index" value="Zur Startseite" />
+        <h:link outcome="/login" value="Login für Wissenschaftler*innen" />
     </header>
 
     <main>
-        <h1>Login für Wissenschaftler*innen</h1>
+        <h1>Wie viel CO2 stößt Ihr Land aus?</h1>
 
-        <h:form id="login">
-            <h:messages styleClass="meldungen" errorClass="fehler" />
+        <h:form id="form">
             <div class="zeile">
-                <h:outputLabel for="benutzername" value="Benutzername:" />
-                <h:inputText id="benutzername" value="#{loginController.benutzername}"
-                             required="true" requiredMessage="Bitte Benutzernamen eingeben." />
+                <h:outputLabel for="land" value="Land Ihrer Staatsbürgerschaft:" />
+                <p:selectOneMenu id="land" value="#{emissionController.ausgewaehlterCode}"
+                                 filter="true" filterMatchMode="contains">
+                    <f:selectItem itemLabel="Bitte Land wählen" itemValue="" noSelectionOption="true" />
+                    <f:selectItems value="#{emissionController.laender}" var="l"
+                                   itemLabel="#{l.name}" itemValue="#{l.laendercode}" />
+                    <p:ajax listener="#{emissionController.landGewaehlt}" update="ergebnis" />
+                </p:selectOneMenu>
             </div>
-            <div class="zeile">
-                <h:outputLabel for="passwort" value="Passwort:" />
-                <h:inputSecret id="passwort" value="#{loginController.passwort}"
-                               required="true" requiredMessage="Bitte Passwort eingeben." />
-            </div>
-            <h:commandButton value="Anmelden" action="#{loginController.login}" styleClass="knopf" />
+
+            <h:panelGroup id="ergebnis" layout="block">
+                <h:panelGroup layout="block" styleClass="karte"
+                              rendered="#{emissionController.aktuelleEmission != null}">
+                    <h2>#{emissionController.aktuelleEmission.land.name}</h2>
+                    <div class="wert">
+                        <h:outputText value="#{emissionController.aktuelleEmission.wertMt}">
+                            <f:convertNumber locale="de" maxFractionDigits="1" />
+                        </h:outputText>
+                        Mt CO2e
+                    </div>
+                    <div>Stand: #{emissionController.aktuelleEmission.jahr}</div>
+                    <p class="hinweis">Schätzwert · Quelle: World Bank (EDGAR), CC BY 4.0</p>
+                </h:panelGroup>
+
+                <h:panelGroup layout="block" styleClass="karte"
+                              rendered="#{emissionController.keineDaten}">
+                    <p>Für dieses Land liegen keine Daten vor.</p>
+                </h:panelGroup>
+            </h:panelGroup>
         </h:form>
     </main>
 
