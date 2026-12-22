@@ -1,8 +1,8 @@
 # Like Hero To Zero
 
 Prototyp einer Webanwendung zur Fallstudie IPWA02-01 (IU Internationale Hochschule, Aufgabenstellung 1).
-Bürger*innen können ohne Anmeldung den aktuellsten CO2-Ausstoß ihres Landes nachlesen.
-Angemeldete Wissenschaftler*innen können Werte ergänzen und korrigieren.
+Bürger\*innen können ohne Anmeldung den aktuellsten CO2-Ausstoß ihres Landes nachlesen.
+Angemeldete Wissenschaftler\*innen können Werte ergänzen und korrigieren.
 
 ## Technik
 
@@ -72,7 +72,7 @@ Einen Standardzugang mit veröffentlichtem Passwort gibt es nur, weil es ein Pro
 | Seite | Zugang | Inhalt |
 |---|---|---|
 | `index.xhtml` | öffentlich | Land wählen, aktuellster CO2-Wert mit Jahr und Quellenhinweis |
-| `login.xhtml` | öffentlich | Anmeldung für Wissenschaftler*innen |
+| `login.xhtml` | öffentlich | Anmeldung für Wissenschaftler\*innen |
 | `backend/datenpflege.xhtml` | nur nach Anmeldung | Werte eines Landes ansehen, ergänzen und korrigieren |
 
 Alle Seiten unter `/backend/` schützt ein Servlet-Filter (`LoginFilter`).
