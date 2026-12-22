@@ -105,6 +105,7 @@ Die Werte stammen aus der Emissionsdatenbank EDGAR und sind Schätzwerte.
 Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Für `daten.sql` wurde die CSV-Datei der Weltbank einmalig aufbereitet: Regionen und Aggregate wie „World“ wurden entfernt, und die Jahresspalten wurden in Zeilen (Land, Jahr, Wert) umgewandelt.
+Das Skript daten/konvertierung.py erzeugt die Datei aus dem CSV-Download.
 
 ---
 
